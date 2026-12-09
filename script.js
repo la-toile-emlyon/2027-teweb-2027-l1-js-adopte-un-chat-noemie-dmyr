@@ -1,7 +1,7 @@
 const cardsContainer = document.querySelector(".cards");
 const adoptedCount = document.querySelector("#adopted-count");
-console.log(adoptedCount);
-console.log(cardsContainer);
+// console.log(adoptedCount);
+// console.log(cardsContainer);
 
 const cats = [
   { name: "Billy", age: 3, isAdopted: false,
@@ -19,35 +19,64 @@ const cats = [
 ];
 console.log(`${cats.length} chats à adopter`);
 
+updateAdoptedCount();
+
 function createCard(cat) {
   const card = document.createElement("figure");
   card.classList.add("card")
 
   const cardImg = document.createElement("img");
+  cardImg.classList.add("card-img")
   cardImg.src = cat.picture;
-  cardImg.alt = "Photo de chat";
-  cardImg.appendChild(card);
+  cardImg.alt = cat.name;
+  card.appendChild(cardImg);
 
 
   const cardBody = document.createElement("figcaption");
-  cardBody.appendChild(card);
+  cardBody.classList.add("card-body");
+  card.appendChild(cardBody);
 
   const cardTitle = document.createElement("h2");
   cardTitle.textContent = cat.name;
-  cardTitle.appendChild(cardBody);
+  cardTitle.classList.add("card-title");
+  cardBody.appendChild(cardTitle);
 
   const cardAge = document.createElement("p");
-  cardAge.textContent = cat.age
-  cardAge.appendChild(cardBody)
+  cardAge.textContent = cat.age <= 1 ? `${cat.age} an` : `${cat.age} ans`;
+  cardAge.classList.add("card-age");
+  cardBody.appendChild(cardAge);
 
   const cardButton = document.createElement("button");
-  if (cat.isAdopted) {
-    cardButton.textContent = "Adopter";
-  } else {
-    cardButton.textContent = "Deja adopté"
-  }
-  cardButton.appendChild(cardBody);
+  cardButton.classList.add("button");
+  cardButton.textContent = "Adopter";
+  cardBody.appendChild(cardButton);
 
+  cardButton.addEventListener("click", () => {
+    cat.isAdopted = true;
+    cardButton.classList.add("adopted");
+    cardButton.textContent = "Adopté !";
+    cardButton.disabled = true;
+
+    updateAdoptedCount();
+    console.log("click")
+  })
+
+
+  return card;
 } 
 
-createCard(cats);
+function updateAdoptedCount () {
+  const adoptedCats = cats.filter((cat) => cat.isAdopted);
+
+  adoptedCount.textContent = adoptedCats.length > 1 ? `${adoptedCats.length} chats adoptés` : `${adoptedCats.length} chat adopté`;
+
+  console.log(adoptedCats)
+  return adoptedCount;
+}
+
+
+
+cats.forEach((cat) => {
+  cardsContainer.appendChild(createCard(cat));
+});
+
