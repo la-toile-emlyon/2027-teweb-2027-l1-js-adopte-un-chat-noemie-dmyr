@@ -47,7 +47,7 @@ function createCard(cat) {
   cardBody.appendChild(cardAge);
 
   const cardButton = document.createElement("button");
-  cardButton.classList.add("button");
+  cardButton.classList.add("card-button");
   cardButton.textContent = "Adopter";
   cardBody.appendChild(cardButton);
 
@@ -58,9 +58,8 @@ function createCard(cat) {
     cardButton.disabled = true;
 
     updateAdoptedCount();
-    console.log("click")
+    // console.log("click");
   })
-
 
   return card;
 } 
